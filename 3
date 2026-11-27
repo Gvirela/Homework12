@@ -1,0 +1,33 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
+int main()
+{
+    int s{};
+    std::cout << "Enter the size of the array: ";
+    std::cin >> s;
+    int* arr{ new int[s] {} };
+    for (int i = 0; i < s; i++) {
+        int a{};
+        std::cout << "arr[" << i << "] = ";
+        std::cin >> a;
+        arr[i] = a;
+    }
+
+    std::fstream file{};
+
+    file.open("in.txt", std::fstream::out);
+    if (file.is_open()) {
+        file << s << std::endl;
+
+        for (int i = s - 1; i >= 0; i--) {
+            file << arr[i] << " ";
+        }
+
+        file.close();
+    }
+    delete[] arr;
+
+    return 0;
+}
